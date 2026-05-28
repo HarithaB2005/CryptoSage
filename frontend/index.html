@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CryptoSage — AI-Powered Multi-Agent Crypto Intelligence System built with Google ADK + Gemini">
+    <title>CryptoSage — AI Crypto Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+    <!-- ═══════ Market Ticker Bar ═══════ -->
+    <div class="ticker-bar" id="tickerBar">
+        <div class="ticker-content" id="tickerContent">
+            <span class="ticker-item" id="ticker-btc">
+                <span class="ticker-symbol">BTC</span>
+                <span class="ticker-price">Loading...</span>
+                <span class="ticker-change neutral">—</span>
+            </span>
+            <span class="ticker-separator">│</span>
+            <span class="ticker-item" id="ticker-eth">
+                <span class="ticker-symbol">ETH</span>
+                <span class="ticker-price">Loading...</span>
+                <span class="ticker-change neutral">—</span>
+            </span>
+            <span class="ticker-separator">│</span>
+            <span class="ticker-item" id="ticker-sol">
+                <span class="ticker-symbol">SOL</span>
+                <span class="ticker-price">Loading...</span>
+                <span class="ticker-change neutral">—</span>
+            </span>
+            <span class="ticker-separator">│</span>
+            <span class="ticker-item" id="ticker-bnb">
+                <span class="ticker-symbol">BNB</span>
+                <span class="ticker-price">Loading...</span>
+                <span class="ticker-change neutral">—</span>
+            </span>
+            <span class="ticker-separator">│</span>
+            <span class="ticker-item" id="ticker-xrp">
+                <span class="ticker-symbol">XRP</span>
+                <span class="ticker-price">Loading...</span>
+                <span class="ticker-change neutral">—</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- ═══════ Main Container ═══════ -->
+    <div class="app-container">
+
+        <!-- ═══════ Header ═══════ -->
+        <header class="app-header" id="appHeader">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <div class="logo-text">
+                        <h1>CryptoSage</h1>
+                        <span class="logo-tagline">AI-Powered Multi-Agent Crypto Intelligence</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-dot disconnected" id="statusDot"></span>
+                    <span class="status-text" id="statusText">Connecting...</span>
+                </div>
+                <div class="header-badge">
+                    <span class="badge-text">Built with Google ADK + Gemini</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════ Main Content ═══════ -->
+        <div class="main-content">
+
+            <!-- ═══════ Chat Panel (Left) ═══════ -->
+            <div class="chat-panel" id="chatPanel">
+                <div class="panel-header">
+                    <span class="panel-icon">💬</span>
+                    <span class="panel-title">Intelligence Console</span>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system-message fade-in">
+                        <div class="message-content">
+                            <div class="agent-badge orchestrator">🧠 CryptoSage</div>
+                            <p>Welcome to <strong>CryptoSage v2.0</strong> — your AI-powered crypto intelligence system.</p>
+                            <p>I coordinate a team of <strong>5 specialized AI agents</strong>:</p>
+                            <ul>
+                                <li>📊 <strong>Market Analyst</strong> — Real-time prices, trends & data</li>
+                                <li>💬 <strong>Sentiment Analyst</strong> — Live news, mood & Fear/Greed</li>
+                                <li>⚠️ <strong>Risk Analyst</strong> — Live-volatility portfolio risk</li>
+                                <li>📋 <strong>Report Generator</strong> — Comprehensive reports</li>
+                                <li>🐋 <strong>Whale Monitor</strong> — On-chain smart money tracking</li>
+                            </ul>
+                            <p class="hint">Try: <em>"What are whales doing with BTC?"</em> or <em>"Full analysis of ETH"</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-badge" id="typingAgent">🧠 Thinking</div>
+                    <div class="typing-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="chat-input-container">
+                    <div class="chat-input-wrapper">
+                        <input
+                            type="text"
+                            id="chatInput"
+                            class="chat-input"
+                            placeholder="Ask CryptoSage anything about crypto..."
+                            autocomplete="off"
+                        >
+                        <button class="send-button" id="sendButton" title="Send message">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="input-hints">
+                        <span class="hint-key">Enter</span> to send
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══════ Right Sidebar ═══════ -->
+            <div class="sidebar">
+
+                <!-- ═══ Agent Activity Feed (Fix 5) ═══ -->
+                <div class="sidebar-panel agent-panel" id="agentPanel">
+                    <div class="panel-header">
+                        <span class="panel-icon">⚡</span>
+                        <span class="panel-title">Agent Activity</span>
+                        <span class="live-badge" id="liveBadge">LIVE</span>
+                    </div>
+                    <!-- Live log of agent events -->
+                    <div class="agent-log" id="agentLog">
+                        <div class="log-placeholder">Waiting for query...</div>
+                    </div>
+                    <!-- Agent status cards -->
+                    <div class="agent-list" id="agentList">
+                        <div class="agent-card" id="agent-orchestrator" data-agent="cryptosage_orchestrator">
+                            <div class="agent-indicator idle"></div>
+                            <div class="agent-info">
+                                <span class="agent-name">🧠 Orchestrator</span>
+                                <span class="agent-role">Commander</span>
+                            </div>
+                            <span class="agent-status-text">Idle</span>
+                        </div>
+                        <div class="agent-card" id="agent-market" data-agent="market_analyst">
+                            <div class="agent-indicator idle"></div>
+                            <div class="agent-info">
+                                <span class="agent-name">📊 Market Analyst</span>
+                                <span class="agent-role">Prices & Trends</span>
+                            </div>
+                            <span class="agent-status-text">Idle</span>
+                        </div>
+                        <div class="agent-card" id="agent-sentiment" data-agent="sentiment_analyst">
+                            <div class="agent-indicator idle"></div>
+                            <div class="agent-info">
+                                <span class="agent-name">💬 Sentiment Analyst</span>
+                                <span class="agent-role">News & Mood</span>
+                            </div>
+                            <span class="agent-status-text">Idle</span>
+                        </div>
+                        <div class="agent-card" id="agent-risk" data-agent="risk_analyst">
+                            <div class="agent-indicator idle"></div>
+                            <div class="agent-info">
+                                <span class="agent-name">⚠️ Risk Analyst</span>
+                                <span class="agent-role">Risk & Stop-loss</span>
+                            </div>
+                            <span class="agent-status-text">Idle</span>
+                        </div>
+                        <div class="agent-card" id="agent-report" data-agent="report_generator">
+                            <div class="agent-indicator idle"></div>
+                            <div class="agent-info">
+                                <span class="agent-name">📋 Report Generator</span>
+                                <span class="agent-role">Synthesis</span>
+                            </div>
+                            <span class="agent-status-text">Idle</span>
+                        </div>
+                        <div class="agent-card whale-card" id="agent-whale" data-agent="whale_alert_monitor">
+                            <div class="agent-indicator idle"></div>
+                            <div class="agent-info">
+                                <span class="agent-name">🐋 Whale Monitor</span>
+                                <span class="agent-role">On-Chain Smart Money</span>
+                            </div>
+                            <span class="agent-status-text">Idle</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ═══ Whale Alert Panel (NEW) ═══ -->
+                <div class="sidebar-panel whale-panel" id="whalePanel">
+                    <div class="panel-header">
+                        <span class="panel-icon">🐋</span>
+                        <span class="panel-title">Whale Alerts</span>
+                        <span class="pulse-dot" id="whalePulse"></span>
+                    </div>
+                    <div id="whaleAlerts">
+                        <div class="whale-placeholder">
+                            <span>🔍 Monitoring on-chain activity...</span>
+                            <span class="whale-sub">Proactive alerts appear here automatically</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="sidebar-panel quick-actions" id="quickActions">
+                    <div class="panel-header">
+                        <span class="panel-icon">🚀</span>
+                        <span class="panel-title">Quick Actions</span>
+                    </div>
+                    <div class="action-grid">
+                        <button class="action-btn" data-query="What's the price of Bitcoin?">
+                            <span class="action-icon">₿</span>
+                            <span>BTC Price</span>
+                        </button>
+                        <button class="action-btn" data-query="What are whales doing with Bitcoin right now?">
+                            <span class="action-icon">🐋</span>
+                            <span>Whale Watch</span>
+                        </button>
+                        <button class="action-btn" data-query="What's the Fear and Greed Index?">
+                            <span class="action-icon">😱</span>
+                            <span>Fear & Greed</span>
+                        </button>
+                        <button class="action-btn" data-query="Give me a global crypto market overview">
+                            <span class="action-icon">🌍</span>
+                            <span>Market Overview</span>
+                        </button>
+                        <button class="action-btn" data-query="Analyze my portfolio: 50% BTC, 30% ETH, 20% SOL">
+                            <span class="action-icon">📊</span>
+                            <span>Portfolio Risk</span>
+                        </button>
+                        <button class="action-btn" data-query="Give me a full investment analysis of Ethereum including whale activity">
+                            <span class="action-icon">📋</span>
+                            <span>Full Report</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Architecture Badge -->
+                <div class="sidebar-panel arch-panel">
+                    <div class="panel-header">
+                        <span class="panel-icon">🏗️</span>
+                        <span class="panel-title">Architecture</span>
+                    </div>
+                    <div class="arch-info">
+                        <div class="arch-item">
+                            <span class="arch-label">Framework</span>
+                            <span class="arch-value">Google ADK</span>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-label">LLM</span>
+                            <span class="arch-value">Gemini 2.0 Flash</span>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-label">Pattern</span>
+                            <span class="arch-value">Multi-Agent Delegation</span>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-label">Agents</span>
+                            <span class="arch-value">6 Specialized</span>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-label">Tools</span>
+                            <span class="arch-value">15 Function Tools</span>
+                        </div>
+                        <div class="arch-item">
+                            <span class="arch-label">Monitoring</span>
+                            <span class="arch-value">Proactive On-Chain</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ Footer ═══════ -->
+    <footer class="app-footer">
+        <span>Built with ❤️ using <strong>Google ADK</strong> + <strong>Gemini</strong> | CryptoSage © 2026 | B. Haritha — 23BCE2085</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
